@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Projects Portfolio - Sameer M</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 1.5rem;
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-header .subtitle {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-header .tagline {
+            font-size: 0.875rem;
+            color: #d1d5db;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.25rem;
+            background: #fff;
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #000;
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #fff;
+        }
+
+        .project-header h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-header p {
+            font-size: 1.125rem;
+            font-weight: 300;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+
+        .panel {
+            background: #fff;
+            color: #000;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 2px solid #000;
+        }
+
+        .panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #000;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group select,
+        .form-group input[type="range"] {
+            width: 100%;
+        }
+
+        select {
+            padding: 0.75rem;
+            border: 2px solid #000;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        .info-text {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        .stats-box, .model-box, .detection-box {
+            background: #000;
+            color: #fff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-box h4, .model-box h4, .detection-box h4 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .stats-item:last-child {
+            border-bottom: none;
+        }
+
+        .stats-label {
+            font-size: 0.875rem;
+        }
+
+        .stats-value {
+            font-weight: bold;
+        }
+
+        .model-box ul, .detection-box ul {
+            list-style: none;
+            font-size: 0.875rem;
+        }
+
+        .model-box li, .detection-box li {
+            padding: 0.25rem 0;
+        }
+
+        .model-box li::before, .detection-box li::before {
+            content: "●";
+            margin-right: 0.5rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            background: #10b981;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: #000;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #1f2937;
+            transform: scale(1.02);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid #000;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: #374151;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .metric-value.success {
+            color: #059669;
+        }
+
+        .metric-value.error {
+            color: #dc2626;
+        }
+
+        .chart-box {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #000;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-box h4 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #000;
+        }
+
+        .store-visualization {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .store-box {
+            aspect-ratio: 1;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.75rem;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .store-box:hover {
+            transform: scale(1.05);
+        }
+
+        .store-box.compatible {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #059669;
+        }
+
+        .store-box.incompatible {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #dc2626;
+        }
+
+        .store-box.new-discovery {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 2px solid #3b82f6;
+            animation: pulse-store 2s infinite;
+        }
+
+        @keyframes pulse-store {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .forecast-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            height: 250px;
+            padding: 1rem;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bar-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .forecast-bar {
+            width: 80%;
+            background: linear-gradient(to top, #000, #4b5563);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .bar-label {
+            font-size: 0.75rem;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .camera-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .camera-view {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            border-radius: 0.5rem;
+            border: 2px solid #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-view::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #10b981, transparent);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(300px); }
+        }
+
+        .camera-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .camera-status {
+            font-size: 0.75rem;
+            color: #d1d5db;
+        }
+
+        .detection-overlay {
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 50%;
+            border: 2px solid #10b981;
+            border-radius: 4px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-card {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #e5e7eb;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .product-stats {
+            font-size: 0.75rem;
+            color: #374151;
+        }
+
+        .product-stats div {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+        }
+
+        .defect-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .defect-card {
+            background: #fef2f2;
+            border: 2px solid #dc2626;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .defect-card.pass {
+            background: #f0fdf4;
+            border-color: #10b981;
+        }
+
+        .defect-type {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .defect-details {
+            font-size: 0.75rem;
+            color: #374151;
+        }
+
+        .defect-details div {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #000;
+        }
+
+        .business-impact {
+            background: #000;
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .business-impact h5 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .impact-item {
+            padding: 0.75rem;
+            background: #1f2937;
+            border-radius: 0.5rem;
+        }
+
+        .impact-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .impact-label {
+            font-size: 0.875rem;
+            color: #d1d5db;
+        }
+
+        .placeholder {
+            background: #fff;
+            padding: 4rem 2rem;
+            border-radius: 1rem;
+            border: 2px solid #000;
+            text-align: center;
+        }
+
+        .placeholder-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .placeholder h4 {
+            font-size: 1.5rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+        }
+
+        .placeholder p {
+            color: #374151;
+        }
+
+        .footer {
+            background: #fff;
+            color: #000;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid #000;
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+
+        .footer strong {
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 768px) {
+            .main-header h1 { font-size: 2rem; }
+            .project-header h2 { font-size: 1.75rem; }
+            body { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-header">
+            <h1>Production ML Systems Portfolio</h1>
+            <div class="subtitle">Sameer M - Machine Learning Engineer</div>
+            <div class="tagline">Computer Vision • Demand Forecasting • Quality Control</div>
+        </div>
+
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="retail">
+                🏪 Retail Compatibility Detection
+            </button>
+            <button class="tab-btn" data-tab="forecasting">
+                📊 Grocery Demand Forecasting
+            </button>
+            <button class="tab-btn" data-tab="quality">
+                📹 Warehouse Quality Control
+            </button>
+        </div>
+
+        <!-- Project 1: Retail Compatibility Detection -->
+        <div id="retail" class="tab-content active">
+            <div class="project-header">
+                <h2>Retail Compatibility Detection System</h2>
+                <p>AI-Powered Store-Product Matching with 99.4% Accuracy</p>
+            </div>
+
+            <div class="main-grid">
+                <div class="panel">
+                    <h3>Configuration</h3>
+                    
+                    <div class="form-group">
+                        <label>Product Category</label>
+                        <select id="retailCategory">
+                            <option value="rails">Rail Systems</option>
+                            <option value="displays">Display Units</option>
+                            <option value="refrigeration">Refrigeration</option>
+                            <option value="shelving">Shelving Systems</option>
+                        </select>
+                        <div class="info-text" id="retailCategoryInfo"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Region</label>
+                        <select id="retailRegion">
+                            <option value="paris">Île-de-France (1,234 stores)</option>
+                            <option value="lyon">Auvergne-Rhône-Alpes (892 stores)</option>
+                            <option value="marseille">Provence-Alpes-Côte d'Azur (756 stores)</option>
+                            <option value="all">All Regions (10,000+ stores)</option>
+                        </select>
+                    </div>
+
+                    <div class="stats-box">
+                        <h4>Current Stats</h4>
+                        <div class="stats-item">
+                            <span class="stats-label">Model Accuracy</span>
+                            <span class="stats-value">99.4%</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Previous Accuracy</span>
+                            <span class="stats-value">67.78%</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Stores Analyzed</span>
+                            <span class="stats-value">10,000+</span>
+                        </div>
+                        <div class="stats-item">
+                            <span class="stats-label">Inference Time</span>
+                            <span class="stats-value">&lt;1s</span>
+                        </div>
+                    </div>
+
+                    <button id="retailAnalyzeBtn">Run Compatibility Analysis</button>
+                </div>
+
+                <div id="retailResults"></div>
+            </div>
+        </div>
+
+        <!-- Project 2: Grocery Demand Forecasting -->
+        <div id="forecasting" class="tab-content">
+            <div class="project-header">
+                <h2>Grocery Demand Forecasting System</h2>
+                <p>Multi-Level Time Series Prediction with 85% Accuracy</p>
+            </div>
+
+            <div class="main-grid">
+                <div class="panel">
+                    <h3>Configuration</h3>
+                    
+                    <div class="form-group">
+                        <label>Forecast Horizon</label>
+                        <select id="forecastHorizon">
+                            <option value="daily">Daily (7 days)</option>
+                            <option value="weekly">Weekly (4 weeks)</option>
+                            <option value="monthly">Monthly (3 months)</option>
+                        </select>
+                        <div class="info-text">Time period for demand prediction</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Category</label>
+                        <select id="forecastCategory">
+                            <option value="fresh">Fresh Produce</option>
+                            <option value="dairy">Dairy Products</option>
+                            <option value="bakery">Bakery Items</option>
+                            <option value="meat">Meat & Poultry</option>
+                        </select>
+                        <div class="info-text" id="forecastCategoryInfo"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Store Location</label>
+                        <select id="forecastStore">
+                            <option value="store_01">Amsterdam Central (Store #01)</option>
+                            <option value="store_15">Rotterdam West (Store #15)</option>
+                            <option value="store_42">Utrecht Noord (Store #42)</option>
+                            <option value="all">All Stores (100+)</option>
+                        </select>
+                    </div>
+
+                    <div class="model-box">
+                        <h4>Model Ensemble:</h4>
+                        <ul>
+                            <li>Prophet (Trend + Seasonality)</li>
+                            <li>LSTM (Sequential Patterns)</li>
+                            <li>XGBoost (Feature Engineering)</li>
+                            <li>Ensemble Weighting</li>
+                        </ul>
+                    </div>
+
+                    <button id="forecastBtn">Generate Forecast</button>
+                </div>
+
+                <div id="forecastResults"></div>
+            </div>
+        </div>
+
+        <!-- Project 3: Warehouse Quality Control -->
+        <div id="quality" class="tab-content">
+            <div class="project-header">
+                <h2>Warehouse CV Quality Control</h2>
+                <p>Real-Time Multi-Camera Defect Detection at 30 FPS</p>
+            </div>
+
+            <div class="main-grid">
+                <div class="panel">
+                    <h3>System Control</h3>
+                    
+                    <div class="form-group">
+                        <label>Inspection Line</label>
+                        <select id="qualityLine">
+                            <option value="line_1">Line 1 - Packaging</option>
+                            <option value="line_2">Line 2 - Assembly</option>
+                            <option value="line_3">Line 3 - Final Check</option>
+                            <option value="all">All Lines (3 active)</option>
+                        </select>
+                        <div class="info-text" id="qualityLineInfo"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Detection Sensitivity</label>
+                        <select id="qualitySensitivity">
+                            <option value="high">High (Strict)</option>
+                            <option value="medium" selected>Medium (Balanced)</option>
+                            <option value="low">Low (Permissive)</option>
+                        </select>
+                        <div class="info-text">Adjust false positive vs detection rate</div>
+                    </div>
+
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.875rem;">System Active</div>
+                            <div style="font-size: 0.75rem; color: #374151;">Processing 30 FPS per camera</div>
+                        </div>
+                    </div>
+
+                    <div class="detection-box">
+                        <h4>Detection Types:</h4>
+                        <ul>
+                            <li>Packaging Defects</li>
+                            <li>Product Damage</li>
+                            <li>Incorrect Assembly</li>
+                            <li>Label Misalignment</li>
+                        </ul>
+                    </div>
+
+                    <button id="qualityBtn">Run Inspection Cycle</button>
+                </div>
+
+                <div id="qualityResults"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>Production ML Systems</strong> | 
+            PyTorch • Azure Kubernetes • YOLO • XGBoost • Prophet • FastAPI • MLflow | 
+            <strong>Contact:</strong> mohammad.sameer@epita.fr | 
+            <a href="https://github.com/sameer" style="color: #000; font-weight: 600;">GitHub</a> | 
+            <a href="https://linkedin.com/in/sameer" style="color: #000; font-weight: 600;">LinkedIn</a>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.dataset.tab;
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // PROJECT 1: RETAIL COMPATIBILITY DETECTION
+        const retailCategories = {
+            rails: {
+                name: 'Rail Systems',
+                description: 'Automated rail compatibility detection',
+                compatible: 6234,
+                incompatible: 2663,
+                newDiscoveries: 8103
+            },
+            displays: {
+                name: 'Display Units',
+                description: 'Point-of-sale display compatibility',
+                compatible: 5892,
+                incompatible: 3108,
+                newDiscoveries: 6421
+            },
+            refrigeration: {
+                name: 'Refrigeration',
+                description: 'Cold storage unit compatibility',
+                compatible: 4567,
+                incompatible: 4433,
+                newDiscoveries: 5234
+            },
+            shelving: {
+                name: 'Shelving Systems',
+                description: 'Shelf and rack compatibility',
+                compatible: 7123,
+                incompatible: 1877,
+                newDiscoveries: 7892
+            }
+        };
+
+        let retailCurrentCategory = 'rails';
+
+        const retailCategorySelect = document.getElementById('retailCategory');
+        const retailAnalyzeBtn = document.getElementById('retailAnalyzeBtn');
+        const retailResults = document.getElementById('retailResults');
+
+        function updateRetailCategoryInfo() {
+            const cat = retailCategories[retailCurrentCategory];
+            document.getElementById('retailCategoryInfo').textContent = cat.description;
+        }
+
+        function generateStoreVisualization() {
+            const cat = retailCategories[retailCurrentCategory];
+            const totalStores = 100;
+            const compatibleCount = Math.floor((cat.compatible / (cat.compatible + cat.incompatible)) * totalStores);
+            const newCount = Math.floor((cat.newDiscoveries / (cat.compatible + cat.incompatible)) * 20);
+            
+            let html = '';
+            for (let i = 0; i < totalStores; i++) {
+                if (i < newCount) {
+                    html += `<div class="store-box new-discovery">NEW</div>`;
+                } else if (i < compatibleCount) {
+                    html += `<div class="store-box compatible">✓</div>`;
+                } else {
+                    html += `<div class="store-box incompatible">✗</div>`;
+                }
+            }
+            return html;
+        }
+
+        function displayRetailResults() {
+            const cat = retailCategories[retailCurrentCategory];
+
+            retailResults.innerHTML = `
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">New Opportunities</div>
+                        <div class="metric-value success">${cat.newDiscoveries.toLocaleString()}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Total Compatible</div>
+                        <div class="metric-value">${cat.compatible.toLocaleString()}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Model Accuracy</div>
+                        <div class="metric-value success">99.4%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Automation Rate</div>
+                        <div class="metric-value">95%</div>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Store Compatibility Map (Sample: 100 stores)</h4>
+                    <div class="store-visualization">
+                        ${generateStoreVisualization()}
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: #dbeafe; border-color: #3b82f6;"></div>
+                            <span>New Discovery</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: #d1fae5; border-color: #059669;"></div>
+                            <span>Compatible</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: #fee2e2; border-color: #dc2626;"></div>
+                            <span>Incompatible</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Business Impact</h4>
+                    <div class="business-impact">
+                        <h5>Key Achievements</h5>
+                        <div class="impact-grid">
+                            <div class="impact-item">
+                                <div class="impact-value">${cat.newDiscoveries.toLocaleString()}</div>
+                                <div class="impact-label">New Compatible Stores Discovered</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">99.4%</div>
+                                <div class="impact-label">Detection Accuracy</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">95%</div>
+                                <div class="impact-label">Manual Verification Reduced</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">60%</div>
+                                <div class="impact-label">Deployment Cycle Time Reduced</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #374151;">
+                            <strong>Tech Stack:</strong> PyTorch • Azure Kubernetes • FastAPI • MLflow • Redis
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showRetailPlaceholder() {
+            retailResults.innerHTML = `
+                <div class="placeholder">
+                    <div class="placeholder-emoji">🏪</div>
+                    <h4>Ready to Analyze</h4>
+                    <p>Select a product category and region, then click "Run Compatibility Analysis".</p>
+                </div>
+            `;
+        }
+
+        retailCategorySelect.addEventListener('change', (e) => {
+            retailCurrentCategory = e.target.value;
+            updateRetailCategoryInfo();
+        });
+
+        retailAnalyzeBtn.addEventListener('click', () => {
+            retailAnalyzeBtn.disabled = true;
+            retailAnalyzeBtn.innerHTML = '<span class="loading"></span>Analyzing...';
+            setTimeout(() => {
+                displayRetailResults();
+                retailAnalyzeBtn.disabled = false;
+                retailAnalyzeBtn.textContent = 'Run Compatibility Analysis';
+            }, 1800);
+        });
+
+        // PROJECT 2: GROCERY DEMAND FORECASTING
+        const forecastCategories = {
+            fresh: {
+                name: 'Fresh Produce',
+                description: 'High perishability, strong seasonality',
+                accuracy: 85,
+                wasteReduction: 25,
+                availability: 18
+            },
+            dairy: {
+                name: 'Dairy Products',
+                description: 'Medium perishability, stable demand',
+                accuracy: 88,
+                wasteReduction: 22,
+                availability: 20
+            },
+            bakery: {
+                name: 'Bakery Items',
+                description: 'Daily freshness, predictable patterns',
+                accuracy: 90,
+                wasteReduction: 28,
+                availability: 16
+            },
+            meat: {
+                name: 'Meat & Poultry',
+                description: 'High value, strict quality control',
+                accuracy: 86,
+                wasteReduction: 24,
+                availability: 19
+            }
+        };
+
+        const forecastProducts = {
+            fresh: ['Tomatoes', 'Lettuce', 'Bananas', 'Apples', 'Carrots', 'Peppers'],
+            dairy: ['Milk', 'Cheese', 'Yogurt', 'Butter', 'Cream', 'Eggs'],
+            bakery: ['Bread', 'Croissants', 'Baguettes', 'Pastries', 'Muffins', 'Cakes'],
+            meat: ['Chicken', 'Beef', 'Pork', 'Turkey', 'Lamb', 'Fish']
+        };
+
+        let forecastCurrentCategory = 'fresh';
+
+        const forecastCategorySelect = document.getElementById('forecastCategory');
+        const forecastBtn = document.getElementById('forecastBtn');
+        const forecastResults = document.getElementById('forecastResults');
+
+        function updateForecastCategoryInfo() {
+            const cat = forecastCategories[forecastCurrentCategory];
+            document.getElementById('forecastCategoryInfo').textContent = cat.description;
+        }
+
+        function generateForecastChart() {
+            const days = 7;
+            let html = '';
+            
+            for (let i = 0; i < days; i++) {
+                const height = 40 + Math.random() * 60;
+                html += `
+                    <div class="bar-wrapper">
+                        <div class="bar-container">
+                            <div class="forecast-bar" style="height: ${height}%"></div>
+                        </div>
+                        <div class="bar-label">Day ${i + 1}</div>
+                    </div>
+                `;
+            }
+            
+            return html;
+        }
+
+        function generateProductCards() {
+            const productList = forecastProducts[forecastCurrentCategory];
+            let html = '';
+            
+            productList.forEach(product => {
+                const forecast = Math.round(200 + Math.random() * 300);
+                const stock = Math.round(forecast * (0.85 + Math.random() * 0.3));
+                const confidence = 85 + Math.floor(Math.random() * 10);
+                
+                html += `
+                    <div class="product-card">
+                        <div class="product-name">${product}</div>
+                        <div class="product-stats">
+                            <div><span>Forecast:</span><strong>${forecast} units</strong></div>
+                            <div><span>Stock:</span><strong>${stock} units</strong></div>
+                            <div><span>Confidence:</span><strong>${confidence}%</strong></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            return html;
+        }
+
+        function displayForecastResults() {
+            const cat = forecastCategories[forecastCurrentCategory];
+
+            forecastResults.innerHTML = `
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Forecast Accuracy</div>
+                        <div class="metric-value success">${cat.accuracy}%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Waste Reduction</div>
+                        <div class="metric-value success">${cat.wasteReduction}%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Availability Improved</div>
+                        <div class="metric-value">${cat.availability}%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Processing Speed</div>
+                        <div class="metric-value">10M+/day</div>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>7-Day Demand Forecast - ${cat.name}</h4>
+                    <div class="forecast-chart">
+                        ${generateForecastChart()}
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Article-Level Predictions</h4>
+                    <div class="product-list">
+                        ${generateProductCards()}
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Business Impact</h4>
+                    <div class="business-impact">
+                        <h5>System Performance</h5>
+                        <div class="impact-grid">
+                            <div class="impact-item">
+                                <div class="impact-value">${cat.accuracy}%</div>
+                                <div class="impact-label">Prediction Accuracy</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">${cat.wasteReduction}%</div>
+                                <div class="impact-label">Food Waste Reduced</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">10M+</div>
+                                <div class="impact-label">Daily Transactions</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">100+</div>
+                                <div class="impact-label">Stores Covered</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #374151;">
+                            <strong>Tech Stack:</strong> XGBoost • Prophet • LSTM • Apache Spark • Airflow
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showForecastPlaceholder() {
+            forecastResults.innerHTML = `
+                <div class="placeholder">
+                    <div class="placeholder-emoji">📊</div>
+                    <h4>Ready to Forecast</h4>
+                    <p>Select forecast parameters, then click "Generate Forecast".</p>
+                </div>
+            `;
+        }
+
+        forecastCategorySelect.addEventListener('change', (e) => {
+            forecastCurrentCategory = e.target.value;
+            updateForecastCategoryInfo();
+        });
+
+        forecastBtn.addEventListener('click', () => {
+            forecastBtn.disabled = true;
+            forecastBtn.innerHTML = '<span class="loading"></span>Forecasting...';
+            setTimeout(() => {
+                displayForecastResults();
+                forecastBtn.disabled = false;
+                forecastBtn.textContent = 'Generate Forecast';
+            }, 2000);
+        });
+
+        // PROJECT 3: WAREHOUSE QUALITY CONTROL
+        const qualityLines = {
+            line_1: {
+                name: 'Line 1 - Packaging',
+                description: 'Box integrity, seal quality, label placement',
+                cameras: 4,
+                fps: 30
+            },
+            line_2: {
+                name: 'Line 2 - Assembly',
+                description: 'Component placement, missing parts, alignment',
+                cameras: 3,
+                fps: 30
+            },
+            line_3: {
+                name: 'Line 3 - Final Check',
+                description: 'Overall quality, surface defects, completeness',
+                cameras: 3,
+                fps: 30
+            },
+            all: {
+                name: 'All Lines',
+                description: 'Complete warehouse monitoring',
+                cameras: 10,
+                fps: 30
+            }
+        };
+
+        const defectTypes = [
+            { type: 'Packaging Defect', severity: 'High', location: 'Box corner', confidence: 97 },
+            { type: 'Product Damage', severity: 'Critical', location: 'Surface', confidence: 95 },
+            { type: 'Label Misaligned', severity: 'Medium', location: 'Front panel', confidence: 92 },
+            { type: 'Incorrect Assembly', severity: 'High', location: 'Component A', confidence: 98 },
+            { type: 'Pass', severity: 'None', location: 'All areas', confidence: 94 },
+            { type: 'Pass', severity: 'None', location: 'All areas', confidence: 96 }
+        ];
+
+        let qualityCurrentLine = 'line_1';
+
+        const qualityLineSelect = document.getElementById('qualityLine');
+        const qualityBtn = document.getElementById('qualityBtn');
+        const qualityResults = document.getElementById('qualityResults');
+
+        function updateQualityLineInfo() {
+            const line = qualityLines[qualityCurrentLine];
+            document.getElementById('qualityLineInfo').textContent = line.description;
+        }
+
+        function generateCameraViews() {
+            const line = qualityLines[qualityCurrentLine];
+            let html = '';
+            
+            for (let i = 1; i <= line.cameras; i++) {
+                html += `
+                    <div class="camera-view">
+                        <div class="detection-overlay"></div>
+                        <div class="camera-label">Camera ${i}</div>
+                        <div class="camera-status">${line.fps} FPS • Active</div>
+                    </div>
+                `;
+            }
+            
+            return html;
+        }
+
+        function generateDefectCards() {
+            let html = '';
+            
+            defectTypes.forEach(defect => {
+                const isPass = defect.type === 'Pass';
+                html += `
+                    <div class="defect-card ${isPass ? 'pass' : ''}">
+                        <div class="defect-type">${defect.type}</div>
+                        <div class="defect-details">
+                            <div><span>Severity:</span><strong>${defect.severity}</strong></div>
+                            <div><span>Location:</span><strong>${defect.location}</strong></div>
+                            <div><span>Confidence:</span><strong>${defect.confidence}%</strong></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            return html;
+        }
+
+        function displayQualityResults() {
+            const line = qualityLines[qualityCurrentLine];
+
+            qualityResults.innerHTML = `
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Detection Rate</div>
+                        <div class="metric-value success">95%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">False Positive Rate</div>
+                        <div class="metric-value">5%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Processing Speed</div>
+                        <div class="metric-value">${line.fps} FPS</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Active Cameras</div>
+                        <div class="metric-value">${line.cameras}</div>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Live Camera Feeds - ${line.name}</h4>
+                    <div class="camera-grid">
+                        ${generateCameraViews()}
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Recent Detections</h4>
+                    <div class="defect-list">
+                        ${generateDefectCards()}
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Business Impact</h4>
+                    <div class="business-impact">
+                        <h5>System Performance</h5>
+                        <div class="impact-grid">
+                            <div class="impact-item">
+                                <div class="impact-value">95%</div>
+                                <div class="impact-label">Defect Detection Rate</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">70%</div>
+                                <div class="impact-label">Manual Inspection Reduced</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">${line.fps} FPS</div>
+                                <div class="impact-label">Real-Time Processing</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-value">${line.cameras}</div>
+                                <div class="impact-label">Simultaneous Cameras</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #374151;">
+                            <strong>Tech Stack:</strong> YOLO • OpenCV • FastAPI • Redis
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showQualityPlaceholder() {
+            qualityResults.innerHTML = `
+                <div class="placeholder">
+                    <div class="placeholder-emoji">📹</div>
+                    <h4>Ready to Inspect</h4>
+                    <p>Select an inspection line and click "Run Inspection Cycle".</p>
+                </div>
+            `;
+        }
+
+        qualityLineSelect.addEventListener('change', (e) => {
+            qualityCurrentLine = e.target.value;
+            updateQualityLineInfo();
+        });
+
+        qualityBtn.addEventListener('click', () => {
+            qualityBtn.disabled = true;
+            qualityBtn.innerHTML = '<span class="loading"></span>Inspecting...';
+            setTimeout(() => {
+                displayQualityResults();
+                qualityBtn.disabled = false;
+                qualityBtn.textContent = 'Run Inspection Cycle';
+            }, 1500);
+        });
+
+        // Initialize all projects
+        updateRetailCategoryInfo();
+        showRetailPlaceholder();
+        
+        updateForecastCategoryInfo();
+        showForecastPlaceholder();
+        
+        updateQualityLineInfo();
+        showQualityPlaceholder();
+    </script>
+</body>
+</html>
